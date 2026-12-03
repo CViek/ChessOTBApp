@@ -2,8 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleDisplayName</key>
-	<string>ChessOTB</string>
 	<key>ChessOTBSupabasePublishableKey</key>
 	<string>$(SUPABASE_PUBLISHABLE_KEY)</string>
 	<key>ChessOTBSupabaseURL</key>
@@ -18,7 +16,5 @@
 		<string>Newsreader.ttf</string>
 		<string>DMSans.ttf</string>
 	</array>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Find your city or neighborhood to search for nearby chess players. You can also enter an area manually.</string>
 </dict>
 </plist>

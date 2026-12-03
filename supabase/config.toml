@@ -433,3 +433,8 @@ content_path = "./supabase/templates/confirmation.html"
 [auth.email.template.recovery]
 subject = "Reset your ChessOTB password"
 content_path = "./supabase/templates/recovery.html"
+
+# Preserve existing local PostgreSQL data when linking to newer hosted versions.
+# This pin affects local services only, not the hosted project's database.
+[local.services.database]
+version = "17.11.0.018"
