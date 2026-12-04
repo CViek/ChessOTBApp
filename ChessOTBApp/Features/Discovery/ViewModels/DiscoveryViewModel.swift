@@ -73,16 +73,22 @@ final class DiscoveryViewModel: ObservableObject {
         } catch is CancellationError { return false }
         catch { if generation == request { record(error) }; return false }
     }
-    func setFilters(radius: SearchRadius, rating: RatingCriteria?) async -> Bool {
-        guard !isSaving, let settings else { return false }
+    func setFilters(radius: SearchRadius, rating: RatingCriteria?, area: ApproximateArea? = nil, searchPlayers: Bool = true) async -> Bool {
+        guard !isSaving, let chosenArea = area ?? settings?.area else { return false }
         let request = UUID(); generation = request
         isSaving = true; isLoading = false; isLoadingMore = false; errorMessage = nil
         defer { isSaving = false }
         do {
-            let saved = try await service.saveFilters(settings: DiscoverySettings(area: settings.area, radius: radius, rating: settings.rating), rating: rating)
+            if chosenArea != settings?.area {
+                let savedArea = try await service.saveSettings(area: chosenArea, radius: radius)
+                try Task.checkCancellation()
+                guard generation == request else { return false }
+                settings = savedArea
+            }
+            let saved = try await service.saveFilters(settings: DiscoverySettings(area: chosenArea, radius: radius, rating: settings?.rating), rating: rating)
             try Task.checkCancellation()
             guard generation == request else { return false }
-            await search(settings: saved)
+            await search(settings: saved, searchPlayers: searchPlayers)
             return true
         } catch is CancellationError { return false }
         catch { if generation == request { record(error) }; return false }

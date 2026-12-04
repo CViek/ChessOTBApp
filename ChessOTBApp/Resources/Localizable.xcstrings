@@ -781,6 +781,16 @@
         }
       }
     },
+    "Could not load this address. Please try another result." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not load this address. Please try another result."
+          }
+        }
+      }
+    },
     "Could not search addresses. Check your connection and try again." : {
       "localizations" : {
         "en" : {
@@ -985,6 +995,7 @@
       }
     },
     "Done" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

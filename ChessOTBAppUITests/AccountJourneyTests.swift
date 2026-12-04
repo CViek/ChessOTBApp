@@ -153,11 +153,12 @@ final class AccountJourneyTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["discovery.distanceChip"].label.contains("10"))
         tap(app.buttons["discovery.filters"], in: app)
         tap(app.buttons["discovery.area"], in: app)
-        fill(app.textFields["area.query"], with: "Juneau, AK", in: app)
-        tap(app.buttons["area.search"], in: app)
-        let remoteCandidate = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS[c] %@", "area.candidate.", "Juneau")).firstMatch
+        XCTAssertFalse(app.sliders["discovery.radius"].exists)
+        fill(app.textFields["area.query"], with: "Juneau", in: app)
+        let remoteCandidate = app.buttons.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS[c] %@", "area.suggestion", "Juneau")).firstMatch
         XCTAssertTrue(remoteCandidate.waitForExistence(timeout: 30)); tap(remoteCandidate, in: app)
-        tap(app.buttons["area.save"], in: app)
+        XCTAssertTrue(app.sliders["discovery.radius"].waitForExistence(timeout: 15))
+        tap(app.buttons["discovery.applyRadius"], in: app)
         XCTAssertTrue(app.staticTexts["No players in this area yet"].waitForExistence(timeout: 15))
         capture("Empty discovery with recovery", app: app)
         tap(app.buttons["discovery.filters"], in: app)
@@ -179,8 +180,9 @@ final class AccountJourneyTests: XCTestCase {
         XCTAssertTrue(sixMiles.exists, "The selected 6-mile radius must remain unchanged")
         tap(app.buttons["discovery.filters"], in: app)
         tap(app.buttons["discovery.area"], in: app)
+        tap(app.buttons["discovery.cancelAreaSearch"], in: app)
         selectDistance(10, in: app)
-        tap(app.buttons["area.save"], in: app)
+        tap(app.buttons["discovery.applyRadius"], in: app)
         XCTAssertTrue(tenMiles.waitForExistence(timeout: 15), "A repeated saved area/radius must refresh the displayed search")
         assertProfile("Area explorer", in: app)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "New York")).firstMatch.exists)
@@ -228,7 +230,8 @@ final class AccountJourneyTests: XCTestCase {
         signIn(app, email: email, password: password)
         tap(app.buttons["discovery.filters"], in: app)
         tap(app.buttons["discovery.area"], in: app)
-        tap(app.buttons["area.save"], in: app)
+        tap(app.buttons["discovery.cancelAreaSearch"], in: app)
+        tap(app.buttons["discovery.applyRadius"], in: app)
         tap(app.buttons["discovery.filters"], in: app)
         selectDistance(5, in: app)
         tap(app.buttons["discovery.applyRadius"], in: app)
@@ -236,8 +239,9 @@ final class AccountJourneyTests: XCTestCase {
         XCTAssertTrue(five.waitForExistence(timeout: 15))
         tap(app.buttons["discovery.filters"], in: app)
         tap(app.buttons["discovery.area"], in: app)
+        tap(app.buttons["discovery.cancelAreaSearch"], in: app)
         selectDistance(10, in: app)
-        tap(app.buttons["area.save"], in: app)
+        tap(app.buttons["discovery.applyRadius"], in: app)
         let ten = app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@", "discovery.distanceChip", "10")).firstMatch
         XCTAssertTrue(ten.waitForExistence(timeout: 15), "Resaving earlier settings must refresh the visible search")
         app.tabBars.buttons["Profile"].tap(); signOut(app)
@@ -322,7 +326,7 @@ final class AccountJourneyTests: XCTestCase {
         app.buttons["chat.send"].tap()
         XCTAssertTrue(app.staticTexts["Reply from the first player"].waitForExistence(timeout: 15))
         fill(app.textFields["chat.draft"], with: "A draft to keep", in: app)
-        app.buttons["chat.done"].tap()
+        XCTAssertFalse(app.buttons["chat.done"].exists)
         app.navigationBars.buttons.firstMatch.tap()
         tap(row, in: app)
         XCTAssertEqual(app.textFields["chat.draft"].value as? String, "A draft to keep")
@@ -599,9 +603,9 @@ final class AccountJourneyTests: XCTestCase {
 
     private func selectDistance(_ miles: Int, in app: XCUIApplication) {
         fill(app.textFields["discovery.radiusMiles"], with: String(miles), in: app)
-        let done = app.buttons["discovery.radiusDone"]
-        XCTAssertTrue(done.waitForExistence(timeout: 5))
-        done.tap()
+        XCTAssertFalse(app.buttons["discovery.radiusDone"].exists)
+        app.staticTexts["Search distance"].firstMatch.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
     }
 
     private func seedAreaForAccount(email: String, app: XCUIApplication) async throws {

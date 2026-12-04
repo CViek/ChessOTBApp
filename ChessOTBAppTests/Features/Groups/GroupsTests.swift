@@ -69,3 +69,37 @@ import Testing
         }
     }
 }
+
+@MainActor private final class GroupFilterDiscoveryDouble: DiscoveryServiceProtocol {
+    var settings = DiscoverySettings(area: DiscoveryFixtures.newYork, radius: .five,
+                                    rating: RatingCriteria(kind: .chessComRapid, minimum: 1200, maximum: 1600))
+    var playerSearches = 0
+    @MainActor func loadSettings() async -> DiscoverySettings? { settings }
+    @MainActor func saveSettings(area: ApproximateArea, radius: SearchRadius) async -> DiscoverySettings {
+        settings = DiscoverySettings(area: area, radius: radius, rating: settings.rating)
+        return settings
+    }
+    @MainActor func saveFilters(settings: DiscoverySettings, rating: RatingCriteria?) async -> DiscoverySettings {
+        self.settings = DiscoverySettings(area: self.settings.area, radius: settings.radius, rating: rating)
+        return self.settings
+    }
+    @MainActor func searchPlayers(settings: DiscoverySettings, cursor: String?) async throws -> PlayerPage {
+        playerSearches += 1
+        throw APIError.unavailable
+    }
+}
+
+extension GroupsTests {
+    @Test func applyingGroupAreaAndDistancePreservesPlayerRatingWithoutSearchingPlayers() async {
+        let service = GroupFilterDiscoveryDouble()
+        let model = DiscoveryViewModel(service: service)
+        await model.refresh(searchPlayers: false)
+        let savedRating = model.settings?.rating
+        #expect(await model.setFilters(radius: .ten, rating: savedRating, area: DiscoveryFixtures.boston, searchPlayers: false))
+        #expect(model.settings?.area == DiscoveryFixtures.boston)
+        #expect(model.settings?.radius == .ten)
+        #expect(model.settings?.rating == savedRating)
+        #expect(service.playerSearches == 0)
+        #expect(model.errorMessage == nil)
+    }
+}

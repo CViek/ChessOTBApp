@@ -55,7 +55,7 @@ struct EditProfileView: View {
             }.padding(DesignTokens.Spacing.pageInset)
         }
         .background(DesignTokens.Colors.paper)
-        .toolbar { ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { enteringRating = false } } }
+        .scrollDismissesKeyboard(.interactively)
         .navigationTitle("Edit Profile")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(model.isSaving)

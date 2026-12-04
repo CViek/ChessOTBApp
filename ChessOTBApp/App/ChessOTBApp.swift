@@ -15,6 +15,7 @@ struct ChessOTBApp: App {
     var body: some Scene {
         WindowGroup {
             RootView(dependencies: dependencies)
+                .background { KeyboardDismissal().frame(width: 0, height: 0).allowsHitTesting(false) }
                 .environment(session)
                 .environment(appearance)
                 .tint(DesignTokens.Colors.forest)

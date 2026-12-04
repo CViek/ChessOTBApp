@@ -12,7 +12,6 @@ struct NearbyPlayersView: View {
         let retry: Int
     }
     @Environment(SessionViewModel.self) private var session
-    @State private var showArea = false
     @State private var showFilters = false
     @State private var pendingAction: PendingAction?
     private enum PendingAction: Equatable {
@@ -70,15 +69,8 @@ struct NearbyPlayersView: View {
         .navigationDestination(for: NearbyPlayer.self) { player in
             PlayerProfileView(id: player.id, distanceDescription: player.distanceDescription, service: profiles, workspace: workspace)
         }
-        .sheet(isPresented: $showArea) {
-            NavigationStack {
-                SearchAreaView(purpose: .search, areas: areas, profiles: profiles, discovery: model.service, settings: model.settings) { _, settings in
-                    if let settings { pendingAction = .search(UUID(), settings) }
-                }
-            }
-        }
         .sheet(isPresented: $showFilters) {
-            SearchFiltersView(model: model, profiles: profiles, areas: areas) { settings in
+            SearchFiltersView(model: model, profiles: profiles, areas: areas, showsRatingFilters: mode == .players) { settings in
                 pendingAction = .search(UUID(), settings)
             }
         }
@@ -114,8 +106,7 @@ struct NearbyPlayersView: View {
                     .accessibilityIdentifier("discovery.distanceChip")
             }
             PrimaryButton(title: "Search filters", kind: .secondary) {
-                if mode == .groups || model.settings == nil { showArea = true }
-                else { showFilters = true }
+                showFilters = true
             }
             .accessibilityIdentifier("discovery.filters")
             .disabled(model.isSaving)
