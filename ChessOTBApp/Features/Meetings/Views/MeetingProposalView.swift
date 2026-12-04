@@ -18,12 +18,12 @@ struct MeetingProposalView: View {
                 form
             }
         }
+        .scrollDismissesKeyboard(.interactively)
         .background(DesignTokens.Colors.paper)
         .navigationTitle(model.reviewed == nil ? (model.sourceMeeting == nil ? "Propose a Game" : (model.sourceMeeting?.status == .pending ? "Edit Invitation" : (model.sourceMeeting?.pendingRevision == nil ? "Propose a Change" : "Edit Change"))) : "Review Proposal")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() }.disabled(model.isSending) }
-            ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focusedField = nil } }
         }
         .sheet(isPresented: $showAddressSearch) {
             NavigationStack { MeetingPlaceSearchView { model.selectPlace($0) } }

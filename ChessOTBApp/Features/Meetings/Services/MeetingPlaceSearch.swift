@@ -1,16 +1,20 @@
 import Foundation
 import MapKit
 
+typealias MeetingPlaceSuggestion = LocationSuggestion
+
 @MainActor protocol MeetingPlaceSearching {
-    func search(_ query: String) async throws -> [MeetingPlace]
+    func search(_ query: String) async throws -> [MeetingPlaceSuggestion]
+    func resolve(_ suggestion: MeetingPlaceSuggestion) async throws -> MeetingPlace
 }
 
 @MainActor final class MeetingPlaceSearch: MeetingPlaceSearching {
-    func search(_ query: String) async throws -> [MeetingPlace] {
-        let request = MKLocalSearch.Request()
-        request.naturalLanguageQuery = query
-        request.resultTypes = [.address, .pointOfInterest]
-        request.addressFilter = MKAddressFilter(excluding: [.country, .administrativeArea, .subAdministrativeArea, .locality, .subLocality, .postalCode])
+    private let suggestions = MapKitSearchSuggestions()
+    func search(_ query: String) async throws -> [MeetingPlaceSuggestion] { try await suggestions.search(query) }
+
+    func resolve(_ suggestion: MeetingPlaceSuggestion) async throws -> MeetingPlace {
+        guard let completion = suggestions.completion(for: suggestion) else { throw APIError.unavailable }
+        let request = MKLocalSearch.Request(completion: completion)
         let search = MKLocalSearch(request: request)
         let cancellation = PlaceSearchCancellation { search.cancel() }
         do {
@@ -34,7 +38,8 @@ import MapKit
                 }
             } onCancel: { Task { @MainActor in cancellation.cancel() } }
             try Task.checkCancellation()
-            return places
+            guard let place = places.first else { throw APIError.unavailable }
+            return place
         } catch {
             if Task.isCancelled { throw CancellationError() }
             throw APIError.network

@@ -112,7 +112,6 @@ struct SearchAreaView: View {
 
 struct RadiusPicker: View {
     @ObservedObject var input: RadiusInputViewModel
-    @FocusState private var editingMiles: Bool
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Search distance").font(DesignTokens.Typography.eyebrow)
@@ -121,7 +120,7 @@ struct RadiusPicker: View {
                 .accessibilityLabel("Search distance").accessibilityValue(input.sliderLabel).accessibilityIdentifier("discovery.radius")
             HStack(spacing: 12) {
                 TextField("Miles", text: $input.text)
-                    .keyboardType(.numberPad).autocorrectionDisabled().focused($editingMiles)
+                    .keyboardType(.numberPad).autocorrectionDisabled()
                     .font(DesignTokens.Typography.field).padding(12).frame(maxWidth: .infinity, alignment: .leading)
                     .background(DesignTokens.Colors.surface, in: .rect(cornerRadius: 10))
                     .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(DesignTokens.Colors.line))
@@ -130,14 +129,6 @@ struct RadiusPicker: View {
             }
             Text("1–100 miles").font(DesignTokens.Typography.caption).foregroundStyle(DesignTokens.Colors.muted)
             if let error = input.errorMessage { AccountFeedback(message: error, isError: true) }
-        }
-        .toolbar {
-            if editingMiles {
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done") { editingMiles = false }.accessibilityIdentifier("discovery.radiusDone")
-                }
-            }
         }
     }
 }

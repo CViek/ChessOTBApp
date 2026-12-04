@@ -146,6 +146,25 @@ import Testing
         #expect(month.days.filter { $0.date != nil }.count == 30)
         #expect(month.days.prefix(6).allSatisfy { $0.date == nil })
     }
+    @Test func partialQueryShowsEverySuggestionAndSelectionResolvesExactAddress() async throws {
+        let lookup = DelayedMeetingLookup()
+        let model = MeetingPlaceSearchViewModel(service: lookup)
+        model.query = "Li"
+        let task = Task { await model.search() }
+        while lookup.continuation == nil { await Task.yield() }
+        let suggestions = [MeetingPlaceSuggestion(title: "Library", subtitle: "Main Street"),
+                           MeetingPlaceSuggestion(title: "Library", subtitle: "Oak Street"),
+                           MeetingPlaceSuggestion(title: "Library Café", subtitle: "Elm Street")]
+        lookup.continuation?.resume(returning: suggestions)
+        await task.value
+        #expect(model.results == suggestions)
+        #expect(model.hasSearched)
+        #expect(await model.select(suggestions[1]) == Self.place)
+        model.query = "L"
+        await model.search()
+        #expect(model.results.isEmpty)
+        #expect(!model.hasSearched)
+    }
     @Test func staleAddressResultsCannotReplaceANewerQuery() async {
         let lookup = DelayedMeetingLookup()
         let model = MeetingPlaceSearchViewModel(service: lookup)
@@ -153,7 +172,7 @@ import Testing
         let task = Task { await model.search() }
         while lookup.continuation == nil { await Task.yield() }
         model.query = "Another address"
-        lookup.continuation?.resume(returning: [Self.place])
+        lookup.continuation?.resume(returning: [MeetingPlaceSuggestion(title: "Library", subtitle: "Main Street")])
         await task.value
         #expect(model.results.isEmpty)
         #expect(!model.hasSearched)
@@ -169,6 +188,7 @@ import Testing
     @MainActor func mutate(peerID: UUID, action: FriendshipAction, requestID: UUID, version: Int) async throws -> Friendship { try await relationship(peerID: peerID) }
 }
 @MainActor private final class DelayedMeetingLookup: MeetingPlaceSearching {
-    var continuation: CheckedContinuation<[MeetingPlace], Never>?
-    func search(_ query: String) async throws -> [MeetingPlace] { await withCheckedContinuation { continuation = $0 } }
+    func resolve(_ suggestion: MeetingPlaceSuggestion) async throws -> MeetingPlace { MeetingUsabilityTests.place }
+    var continuation: CheckedContinuation<[MeetingPlaceSuggestion], Never>?
+    func search(_ query: String) async throws -> [MeetingPlaceSuggestion] { await withCheckedContinuation { continuation = $0 } }
 }

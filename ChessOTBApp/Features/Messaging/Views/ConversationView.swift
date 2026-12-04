@@ -7,7 +7,6 @@ struct ConversationView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(SessionViewModel.self) private var session
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @FocusState private var composing: Bool
     @State private var action: Action?
     @State private var showProposal = false
     @State private var sentRoute: MeetingRoute?
@@ -38,11 +37,6 @@ struct ConversationView: View {
                         }.frame(minHeight: 44)
                     }.accessibilityLabel("View \(route.displayName)'s profile").accessibilityIdentifier("chat.peerProfile")
                 }
-                if composing {
-                    ToolbarItemGroup(placement: .keyboard) {
-                        Spacer(); Button("Done") { composing = false }.accessibilityIdentifier("chat.done")
-                    }
-                }
             }
             .task(id: active) {
                 guard active else { return }
@@ -65,10 +59,6 @@ struct ConversationView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 14) {
-                    if workspace.meetingService != nil {
-                        PrimaryButton(title: "Propose a Game", kind: .secondary) { showProposal = true }
-                            .disabled(model.conversationID == nil).accessibilityIdentifier("meeting.propose")
-                    }
                     StateNotice(message: "Discussion doesn't confirm a meeting. Agree on the details together.")
                     if let error = model.errorMessage { AccountFeedback(message: error, isError: true) }
                     if model.isLoading { ProgressView("Loading messages…") }
@@ -112,15 +102,21 @@ struct ConversationView: View {
         }
     }
     private var composer: some View {
-        HStack(alignment: .bottom, spacing: 10) {
-            TextField("Message", text: $model.draft, axis: .vertical)
-                .font(DesignTokens.Typography.field).lineLimit(1...6).focused($composing)
-                .padding(12).background(DesignTokens.Colors.surface, in: .rect(cornerRadius: 12))
-                .accessibilityIdentifier("chat.draft")
-            Button { action = .send(UUID()) } label: {
-                Image("IconSend").frame(width: 44, height: 44)
-                    .foregroundStyle(DesignTokens.Colors.paper).background(DesignTokens.Colors.forest, in: .circle)
-            }.accessibilityLabel("Send message").accessibilityIdentifier("chat.send").disabled(!model.canSend)
+        VStack(spacing: 10) {
+            if workspace.meetingService != nil {
+                PrimaryButton(title: "Propose a Game", kind: .secondary) { showProposal = true }
+                    .disabled(model.conversationID == nil).accessibilityIdentifier("meeting.propose")
+            }
+            HStack(alignment: .bottom, spacing: 10) {
+                TextField("Message", text: $model.draft, axis: .vertical)
+                    .font(DesignTokens.Typography.field).lineLimit(1...6)
+                    .padding(12).background(DesignTokens.Colors.surface, in: .rect(cornerRadius: 12))
+                    .accessibilityIdentifier("chat.draft")
+                Button { action = .send(UUID()) } label: {
+                    Image("IconSend").frame(width: 44, height: 44)
+                        .foregroundStyle(DesignTokens.Colors.paper).background(DesignTokens.Colors.forest, in: .circle)
+                }.accessibilityLabel("Send message").accessibilityIdentifier("chat.send").disabled(!model.canSend)
+            }
         }.padding(.horizontal, 16).padding(.vertical, 10)
             .background(DesignTokens.Colors.paper).overlay(alignment: .top) { Divider() }
             .disabled(!workspace.cache.isActive || session.isSigningOut)
