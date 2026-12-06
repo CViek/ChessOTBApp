@@ -71,6 +71,26 @@
         }
       }
     },
+    "%lld going" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld going"
+          }
+        }
+      }
+    },
+    "%lld members" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld members"
+          }
+        }
+      }
+    },
     "%lld miles" : {
       "localizations" : {
         "en" : {
@@ -376,12 +396,32 @@
         }
       }
     },
+    "Cancel Event" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel Event"
+          }
+        }
+      }
+    },
     "Cancel Meeting" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel Meeting"
+          }
+        }
+      }
+    },
+    "Cancel this event?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel this event?"
           }
         }
       }
@@ -412,6 +452,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Change awaiting agreement"
+          }
+        }
+      }
+    },
+    "Change event address" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change event address"
           }
         }
       }
@@ -574,6 +624,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose a rating source and format. Bounds must be 1–4,000, with minimum no greater than maximum."
+          }
+        }
+      }
+    },
+    "Choose a search area to find nearby groups." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a search area to find nearby groups."
           }
         }
       }
@@ -821,6 +881,36 @@
         }
       }
     },
+    "Create Event" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Event"
+          }
+        }
+      }
+    },
+    "Create Group" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Group"
+          }
+        }
+      }
+    },
+    "Create or join a group to find it here." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create or join a group to find it here."
+          }
+        }
+      }
+    },
     "Create your account" : {
       "localizations" : {
         "en" : {
@@ -934,6 +1024,16 @@
         }
       }
     },
+    "Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
     "Designated contact" : {
       "localizations" : {
         "en" : {
@@ -1015,6 +1115,26 @@
         }
       }
     },
+    "e.g. Campus Chess Club" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. Campus Chess Club"
+          }
+        }
+      }
+    },
+    "Earlier and cancelled" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earlier and cancelled"
+          }
+        }
+      }
+    },
     "Edit Change" : {
       "localizations" : {
         "en" : {
@@ -1031,6 +1151,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Edit details"
+          }
+        }
+      }
+    },
+    "Edit Event" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Event"
+          }
+        }
+      }
+    },
+    "Edit Group" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Group"
           }
         }
       }
@@ -1085,12 +1225,32 @@
         }
       }
     },
+    "Enter a description of 1–2000 characters." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a description of 1–2000 characters."
+          }
+        }
+      }
+    },
     "Enter a display name of 1–60 characters, without control characters." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter a display name of 1–60 characters, without control characters."
+          }
+        }
+      }
+    },
+    "Enter a group name of 1–120 characters." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a group name of 1–120 characters."
           }
         }
       }
@@ -1131,6 +1291,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter a whole-number rating from 1 to 4,000, or leave it blank."
+          }
+        }
+      }
+    },
+    "Enter an event title, a future date, a valid time zone and an exact address. Details can be up to 2000 characters." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter an event title, a future date, a valid time zone and an exact address. Details can be up to 2000 characters."
           }
         }
       }
@@ -1181,6 +1351,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Error: %@"
+          }
+        }
+      }
+    },
+    "Event cancelled" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Event cancelled"
+          }
+        }
+      }
+    },
+    "Event details" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Event details"
+          }
+        }
+      }
+    },
+    "Event location" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Event location"
+          }
+        }
+      }
+    },
+    "Event title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Event title"
           }
         }
       }
@@ -1255,6 +1465,16 @@
         }
       }
     },
+    "Former member" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Former member"
+          }
+        }
+      }
+    },
     "Friend request" : {
       "localizations" : {
         "en" : {
@@ -1285,12 +1505,62 @@
         }
       }
     },
+    "Going" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Going"
+          }
+        }
+      }
+    },
+    "Group area" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group area"
+          }
+        }
+      }
+    },
+    "Group Chat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group Chat"
+          }
+        }
+      }
+    },
     "Group details" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Group details"
+          }
+        }
+      }
+    },
+    "Group Events" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group Events"
+          }
+        }
+      }
+    },
+    "Group name" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group name"
           }
         }
       }
@@ -1317,11 +1587,23 @@
       }
     },
     "Groups are listings, not events. ChessOTB does not manage membership, registration, or group chat." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Groups are listings, not events. ChessOTB does not manage membership, registration, or group chat."
+          }
+        }
+      }
+    },
+    "Groups you created" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groups you created"
           }
         }
       }
@@ -1377,12 +1659,52 @@
         }
       }
     },
+    "Join Group" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Join Group"
+          }
+        }
+      }
+    },
+    "Join to see members, group chat and events." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Join to see members, group chat and events."
+          }
+        }
+      }
+    },
+    "Keep Event" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Event"
+          }
+        }
+      }
+    },
     "Keep Friend" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep Friend"
+          }
+        }
+      }
+    },
+    "Keep Group" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep Group"
           }
         }
       }
@@ -1403,6 +1725,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leave blank for no rating"
+          }
+        }
+      }
+    },
+    "Leave Group" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave Group"
+          }
+        }
+      }
+    },
+    "Leave this group?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave this group?"
           }
         }
       }
@@ -1467,6 +1809,16 @@
         }
       }
     },
+    "Load more events" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load more events"
+          }
+        }
+      }
+    },
     "Load more friends" : {
       "localizations" : {
         "en" : {
@@ -1493,6 +1845,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Load more meetings"
+          }
+        }
+      }
+    },
+    "Load more members" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load more members"
           }
         }
       }
@@ -1547,6 +1909,26 @@
         }
       }
     },
+    "Loading event…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading event…"
+          }
+        }
+      }
+    },
+    "Loading events…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading events…"
+          }
+        }
+      }
+    },
     "Loading friends…" : {
       "localizations" : {
         "en" : {
@@ -1577,6 +1959,16 @@
         }
       }
     },
+    "Loading groups…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading groups…"
+          }
+        }
+      }
+    },
     "Loading meeting…" : {
       "localizations" : {
         "en" : {
@@ -1593,6 +1985,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading meetings…"
+          }
+        }
+      }
+    },
+    "Loading members…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading members…"
           }
         }
       }
@@ -1798,6 +2200,36 @@
         }
       }
     },
+    "Members" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Members"
+          }
+        }
+      }
+    },
+    "Members can respond Going or Not going. Editing an event asks members to confirm their response again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Members can respond Going or Not going. Editing an event asks members to confirm their response again."
+          }
+        }
+      }
+    },
+    "Members will see that the event was cancelled. Its details remain available in the group." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Members will see that the event was cancelled. Its details remain available in the group."
+          }
+        }
+      }
+    },
     "Message" : {
       "localizations" : {
         "en" : {
@@ -1814,6 +2246,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Message Contact"
+          }
+        }
+      }
+    },
+    "Message the group" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message the group"
           }
         }
       }
@@ -1854,6 +2296,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minimum (optional)"
+          }
+        }
+      }
+    },
+    "My Groups" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Groups"
           }
         }
       }
@@ -2009,6 +2461,16 @@
         }
       }
     },
+    "No group events yet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No group events yet."
+          }
+        }
+      }
+    },
     "No groups in this area" : {
       "localizations" : {
         "en" : {
@@ -2092,6 +2554,16 @@
         }
       }
     },
+    "Not going" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not going"
+          }
+        }
+      }
+    },
     "Not now" : {
       "localizations" : {
         "en" : {
@@ -2108,6 +2580,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not sent. Retry"
+          }
+        }
+      }
+    },
+    "Only the named area's approximate center is saved. Choose a city or neighborhood, not a street address." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the named area's approximate center is saved. Choose a city or neighborhood, not a street address."
           }
         }
       }
@@ -2182,6 +2664,16 @@
         }
       }
     },
+    "Optional details" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional details"
+          }
+        }
+      }
+    },
     "Optional note" : {
       "localizations" : {
         "en" : {
@@ -2206,6 +2698,16 @@
     "Optional ratings" : {
       "comment" : "A heading for optional ratings.",
       "isCommentAutoGenerated" : true
+    },
+    "Organizer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Organizer"
+          }
+        }
+      }
     },
     "Password" : {
       "localizations" : {
@@ -2481,6 +2983,16 @@
         }
       }
     },
+    "Remove Group" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Group"
+          }
+        }
+      }
+    },
     "Remove rating" : {
       "localizations" : {
         "en" : {
@@ -2519,6 +3031,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove this friend?"
+          }
+        }
+      }
+    },
+    "Remove this group?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this group?"
           }
         }
       }
@@ -2623,6 +3145,26 @@
         }
       }
     },
+    "Retry saving event" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry saving event"
+          }
+        }
+      }
+    },
+    "Retry saving group" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry saving group"
+          }
+        }
+      }
+    },
     "Retry sending proposal" : {
       "localizations" : {
         "en" : {
@@ -2673,6 +3215,26 @@
         }
       }
     },
+    "Save Event" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Event"
+          }
+        }
+      }
+    },
+    "Save Group" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Group"
+          }
+        }
+      }
+    },
     "Save new password" : {
       "localizations" : {
         "en" : {
@@ -2695,6 +3257,26 @@
     },
     "Saving change…" : {
 
+    },
+    "Saving event…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saving event…"
+          }
+        }
+      }
+    },
+    "Saving group…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saving group…"
+          }
+        }
+      }
     },
     "Saving meeting…" : {
       "localizations" : {
@@ -2987,12 +3569,32 @@
         }
       }
     },
+    "Start the group conversation." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start the group conversation."
+          }
+        }
+      }
+    },
     "Start your conversation here." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Start your conversation here."
+          }
+        }
+      }
+    },
+    "Stay in Group" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stay in Group"
           }
         }
       }
@@ -3027,6 +3629,16 @@
         }
       }
     },
+    "Tell players about your group" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tell players about your group"
+          }
+        }
+      }
+    },
     "The account service is unavailable. Please try again later." : {
       "localizations" : {
         "en" : {
@@ -3057,12 +3669,53 @@
         }
       }
     },
+    "The event was updated. Please confirm your response to these details." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The event was updated. Please confirm your response to these details."
+          }
+        }
+      }
+    },
+    "The group, its member list, group chat and events will be removed. Individual conversations and meetings are kept." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The group, its member list, group chat and events will be removed. Individual conversations and meetings are kept."
+          }
+        }
+      }
+    },
+    "The listing will disappear from Discover and My Groups. Existing conversations and meetings are kept." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The listing will disappear from Discover and My Groups. Existing conversations and meetings are kept."
+          }
+        }
+      }
+    },
     "The meeting details changed while you were reviewing them. Review the latest details before responding." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The meeting details changed while you were reviewing them. Review the latest details before responding."
+          }
+        }
+      }
+    },
+    "The organizer can create an event for members." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The organizer can create an event for members."
           }
         }
       }
@@ -3093,6 +3746,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The proposed time has passed. Edit the change and choose a future time."
+          }
+        }
+      }
+    },
+    "The save may have succeeded. Retry using the same details." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The save may have succeeded. Retry using the same details."
+          }
+        }
+      }
+    },
+    "The save may have succeeded. Retry with the same details to check before making more changes." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The save may have succeeded. Retry with the same details to check before making more changes."
           }
         }
       }
@@ -3154,6 +3827,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This change was edited while you were reviewing it. Check the new details before responding."
+          }
+        }
+      }
+    },
+    "This event changed. Close this form and reopen the event before editing again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This event changed. Close this form and reopen the event before editing again."
+          }
+        }
+      }
+    },
+    "This event is no longer available." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This event is no longer available."
+          }
+        }
+      }
+    },
+    "This group changed while you were editing. Close this form and reopen the group to use its latest details." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This group changed while you were editing. Close this form and reopen the group to use its latest details."
           }
         }
       }
@@ -3273,6 +3976,16 @@
         }
       }
     },
+    "Upcoming events" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upcoming events"
+          }
+        }
+      }
+    },
     "Updated note" : {
       "localizations" : {
         "en" : {
@@ -3369,6 +4082,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "View %@’s Profile"
+          }
+        }
+      }
+    },
+    "View event" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View event"
           }
         }
       }
@@ -3485,12 +4208,63 @@
         }
       }
     },
+    "You are the designated contact. Players can message you to ask about the group or arrange a game." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are the designated contact. Players can message you to ask about the group or arrange a game."
+          }
+        }
+      }
+    },
+    "You haven't created any groups yet." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't created any groups yet."
+          }
+        }
+      }
+    },
+    "You no longer have access to this group. Return to group details to check your membership." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You no longer have access to this group. Return to group details to check your membership."
+          }
+        }
+      }
+    },
     "You proposed a change" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "You proposed a change"
+          }
+        }
+      }
+    },
+    "You will lose access to its members, chat and events, and your event responses will be removed. You can join again later." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You will lose access to its members, chat and events, and your event responses will be removed. You can join again later."
+          }
+        }
+      }
+    },
+    "You're going" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're going"
           }
         }
       }
@@ -3525,6 +4299,16 @@
         }
       }
     },
+    "Your groups" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your groups"
+          }
+        }
+      }
+    },
     "Your profile" : {
       "localizations" : {
         "en" : {
@@ -3552,6 +4336,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your profile is saved. A search area is required before you can find players."
+          }
+        }
+      }
+    },
+    "Your response: Going" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your response: Going"
+          }
+        }
+      }
+    },
+    "Your response: Not going" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your response: Not going"
           }
         }
       }

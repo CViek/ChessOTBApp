@@ -601,6 +601,179 @@ final class AccountJourneyTests: XCTestCase {
         XCTAssertTrue(app.buttons["meeting.review"].isEnabled)
     }
 
+    func testUserCreatedGroupsLifecycleAndContactMessaging() async throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard environment["CHESSOTB_LOCAL_TESTS"] == "YES" else { throw XCTSkip("Local backend required") }
+        baseURL = environment["CHESSOTB_TEST_API_URL"] ?? ""
+        publishableKey = environment["CHESSOTB_TEST_PUBLISHABLE_KEY"] ?? ""
+        guard baseURL == "http://127.0.0.1:54321" else { XCTFail("Local backend only"); return }
+        let suffix = UUID().uuidString.lowercased()
+        let ownerEmail = "ui-group-owner-" + suffix + "@example.com"
+        let visitorEmail = "ui-group-visitor-" + suffix + "@example.com"
+        let ownerToken = try await createConfirmedAccount(email: ownerEmail)
+        let visitorToken = try await createConfirmedAccount(email: visitorEmail)
+        for (token, name) in [(ownerToken, "Group organizer"), (visitorToken, "Nearby player")] {
+            _ = try await post("/rest/v1/rpc/save_own_profile", body: ["p_display_name": name], token: token)
+            _ = try await post("/rest/v1/rpc/save_own_profile_area", body: ["p_name": "Grove City, PA", "p_latitude": 41.16, "p_longitude": -80.08, "p_country_code": "US", "p_radius_miles": 5], token: token)
+        }
+        let groupName = "Campus Chess " + String(suffix.prefix(8))
+        let app = XCUIApplication(); app.launch()
+        if app.tabBars.buttons["Profile"].waitForExistence(timeout: 2) { app.tabBars.buttons["Profile"].tap() }
+        if app.buttons["account.signOut"].waitForExistence(timeout: 2) { signOut(app) }
+        signIn(app, email: ownerEmail, password: password)
+        tap(app.buttons["Groups"], in: app)
+        tap(app.buttons["groups.create"], in: app)
+        fill(app.textFields["groups.editor.name"], with: groupName, in: app)
+        let description = app.textViews["groups.editor.description"].exists ? app.textViews["groups.editor.description"] : app.textFields["groups.editor.description"]
+        fill(description, with: "Friendly casual games for local players.", in: app)
+        app.staticTexts["Group name"].tap()
+        XCTAssertFalse(app.buttons["Done"].exists)
+        tap(app.buttons["groups.editor.save"], in: app)
+        XCTAssertTrue(app.staticTexts["groups.name"].waitForExistence(timeout: 15))
+        XCTAssertEqual(app.staticTexts["groups.name"].label, groupName)
+        let ownedData = try await post("/rest/v1/rpc/list_my_groups", body: [:], token: ownerToken)
+        let owned = try XCTUnwrap(JSONSerialization.jsonObject(with: ownedData) as? [[String: Any]])
+        let groupID = try XCTUnwrap(owned.first(where: { $0["name"] as? String == groupName })?["id"] as? String)
+        tap(app.buttons["groups.edit"], in: app)
+        fill(app.textFields["groups.editor.name"], with: groupName + " Club", in: app)
+        app.staticTexts["Group name"].tap()
+        tap(app.buttons["groups.editor.save"], in: app)
+        let updatedName = app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label == %@", "groups.name", groupName + " Club")).firstMatch
+        XCTAssertTrue(updatedName.waitForExistence(timeout: 15))
+        capture("User-created group with owner controls", app: app)
+        app.navigationBars.buttons.firstMatch.tap()
+        tap(app.buttons["groups.mine"], in: app)
+        tap(app.buttons["groups.owned." + groupID.lowercased()], in: app)
+        XCTAssertTrue(app.staticTexts["groups.name"].waitForExistence(timeout: 10))
+        app.tabBars.buttons["Profile"].tap(); signOut(app)
+        signIn(app, email: visitorEmail, password: password)
+        tap(app.buttons["Groups"], in: app)
+        tap(app.buttons["groups.listing." + groupID.lowercased()], in: app)
+        XCTAssertFalse(app.buttons["groups.edit"].exists)
+        XCTAssertFalse(app.buttons["groups.remove"].exists)
+        tap(app.buttons["groups.messageContact"], in: app)
+        XCTAssertTrue(app.buttons["chat.peerProfile"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["chat.peerProfile"].label.contains("Group organizer"))
+        fill(app.textFields["chat.draft"], with: "Hello, I would like to arrange a game.", in: app)
+        tap(app.buttons["chat.send"], in: app)
+        XCTAssertTrue(app.staticTexts["Hello, I would like to arrange a game."].waitForExistence(timeout: 15))
+        tap(app.buttons["meeting.propose"], in: app)
+        XCTAssertTrue(app.buttons["meeting.location"].waitForExistence(timeout: 10))
+        tap(app.buttons["Close"], in: app)
+        let inboxData = try await post("/rest/v1/rpc/list_conversations", body: [:], token: ownerToken)
+        let inbox = try XCTUnwrap(JSONSerialization.jsonObject(with: inboxData) as? [[String: Any]])
+        XCTAssertEqual(inbox.count, 1, "The designated organizer receives the visitor's conversation")
+        app.tabBars.buttons["Profile"].tap(); signOut(app)
+        signIn(app, email: ownerEmail, password: password)
+        tap(app.buttons["Groups"], in: app)
+        tap(app.buttons["groups.mine"], in: app)
+        tap(app.buttons["groups.owned." + groupID.lowercased()], in: app)
+        tap(app.buttons["groups.remove"], in: app)
+        tap(app.alerts["Remove this group?"].buttons["Keep Group"], in: app)
+        XCTAssertTrue(app.staticTexts["groups.name"].exists)
+        tap(app.buttons["groups.remove"], in: app)
+        tap(app.alerts["Remove this group?"].buttons["Remove Group"], in: app)
+        XCTAssertTrue(app.staticTexts["This group listing is no longer available. Return to Discover for nearby listings."].waitForExistence(timeout: 15))
+        let removed = try await post("/rest/v1/rpc/get_group_listing", body: ["p_id": groupID], token: visitorToken)
+        XCTAssertTrue(try JSONSerialization.jsonObject(with: removed, options: .fragmentsAllowed) is NSNull)
+        let remaining = try await post("/rest/v1/rpc/list_conversations", body: [:], token: ownerToken)
+        XCTAssertEqual((try JSONSerialization.jsonObject(with: remaining) as? [[String: Any]])?.count, 1)
+        app.tabBars.buttons["Profile"].tap(); signOut(app)
+    }
+
+    func testGroupMembershipChatAndEvents() async throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard environment["CHESSOTB_LOCAL_TESTS"] == "YES" else { throw XCTSkip("Local backend required") }
+        baseURL = environment["CHESSOTB_TEST_API_URL"] ?? ""
+        publishableKey = environment["CHESSOTB_TEST_PUBLISHABLE_KEY"] ?? ""
+        guard baseURL == "http://127.0.0.1:54321" else { XCTFail("Local backend only"); return }
+        let suffix = UUID().uuidString.lowercased()
+        let ownerEmail = "ui-community-owner-" + suffix + "@example.com"
+        let memberEmail = "ui-community-member-" + suffix + "@example.com"
+        let owner = try await createConfirmedAccount(email: ownerEmail)
+        let member = try await createConfirmedAccount(email: memberEmail)
+        for (token, name) in [(owner, "Community organizer"), (member, "Community member")] {
+            _ = try await post("/rest/v1/rpc/save_own_profile", body: ["p_display_name": name], token: token)
+            _ = try await post("/rest/v1/rpc/save_own_profile_area", body: ["p_name": "Grove City, PA", "p_latitude": 41.16, "p_longitude": -80.08, "p_country_code": "US", "p_radius_miles": 5], token: token)
+        }
+        let groupID = UUID().uuidString
+        _ = try await post("/rest/v1/rpc/save_user_group", body: ["p_id": groupID, "p_request_id": UUID().uuidString, "p_expected_version": NSNull(), "p_name": "Community Chess " + String(suffix.prefix(8)), "p_description": "A local fixture for community functionality.", "p_area_name": "Grove City, PA", "p_latitude": 41.16, "p_longitude": -80.08, "p_country_code": "US"], token: owner)
+        let app = XCUIApplication(); app.launch()
+        if app.tabBars.buttons["Profile"].waitForExistence(timeout: 2) { app.tabBars.buttons["Profile"].tap() }
+        if app.buttons["account.signOut"].waitForExistence(timeout: 2) { signOut(app) }
+        signIn(app, email: ownerEmail, password: password)
+        tap(app.buttons["Groups"], in: app)
+        tap(app.buttons["groups.mine"], in: app)
+        tap(app.buttons["groups.owned." + groupID.lowercased()], in: app)
+        XCTAssertFalse(app.buttons["groups.join"].exists)
+        tap(app.buttons["groups.events"], in: app)
+        tap(app.buttons["groups.events.create"], in: app)
+        fill(app.textFields["groups.event.editor.title"], with: "Community chess evening", in: app)
+        tap(app.buttons["groups.event.editor.location"], in: app)
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 10)); search.tap(); search.typeText("New York Public Library")
+        let placeResult = app.buttons["meeting.addressResult"].firstMatch
+        XCTAssertTrue(placeResult.waitForExistence(timeout: 30)); tap(placeResult, in: app)
+        app.swipeUp()
+        tap(app.buttons["groups.event.editor.save"], in: app)
+        XCTAssertTrue(app.staticTexts["groups.event.title"].waitForExistence(timeout: 15))
+        XCTAssertEqual(app.staticTexts["groups.event.title"].label, "Community chess evening")
+        XCTAssertTrue(app.links["meeting.openMaps"].exists || app.buttons["meeting.openMaps"].exists)
+        let eventsData = try await post("/rest/v1/rpc/list_group_events", body: ["p_group_id": groupID], token: owner)
+        let events = try XCTUnwrap((JSONSerialization.jsonObject(with: eventsData) as? [String: Any])?["events"] as? [[String: Any]])
+        let event = try XCTUnwrap(events.first), eventID = try XCTUnwrap(event["id"] as? String)
+        app.navigationBars.buttons.firstMatch.tap(); app.navigationBars.buttons.firstMatch.tap()
+        tap(app.buttons["groups.chat"], in: app)
+        fill(app.textFields["groups.chat.draft"], with: "Welcome to the group", in: app)
+        tap(app.buttons["groups.chat.send"], in: app)
+        XCTAssertTrue(app.staticTexts["Welcome to the group"].waitForExistence(timeout: 15))
+        app.tabBars.buttons["Profile"].tap(); signOut(app)
+        signIn(app, email: memberEmail, password: password)
+        tap(app.buttons["Groups"], in: app)
+        tap(app.buttons["groups.listing." + groupID.lowercased()], in: app)
+        XCTAssertFalse(app.buttons["groups.chat"].exists)
+        tap(app.buttons["groups.join"], in: app)
+        XCTAssertTrue(app.buttons["groups.members"].waitForExistence(timeout: 10))
+        tap(app.buttons["groups.members"], in: app)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "groups.member.", "Community organizer")).firstMatch.waitForExistence(timeout: 10))
+        app.navigationBars.buttons.firstMatch.tap()
+        tap(app.buttons["groups.chat"], in: app)
+        XCTAssertTrue(app.staticTexts["Welcome to the group"].waitForExistence(timeout: 15))
+        fill(app.textFields["groups.chat.draft"], with: "Hello everyone", in: app)
+        tap(app.buttons["groups.chat.send"], in: app)
+        XCTAssertTrue(app.staticTexts["Hello everyone"].waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["Done"].exists)
+        app.navigationBars.buttons.firstMatch.tap()
+        tap(app.buttons["groups.events"], in: app)
+        XCTAssertFalse(app.buttons["groups.events.create"].exists)
+        tap(app.buttons["groups.event." + eventID.lowercased()], in: app)
+        XCTAssertFalse(app.buttons["groups.event.edit"].exists)
+        tap(app.buttons["groups.event.going"], in: app)
+        XCTAssertTrue(app.staticTexts["Your response: Going"].waitForExistence(timeout: 10))
+        tap(app.buttons["groups.event.notGoing"], in: app)
+        XCTAssertTrue(app.staticTexts["Your response: Not going"].waitForExistence(timeout: 10))
+        tap(app.buttons["groups.event.going"], in: app)
+        _ = try await post("/rest/v1/rpc/save_group_event", body: ["p_id": eventID, "p_group_id": groupID, "p_request_id": UUID().uuidString, "p_expected_version": 1, "p_title": "Updated chess evening", "p_description": "Updated event details", "p_starts_at": try XCTUnwrap(event["starts_at"]), "p_time_zone": try XCTUnwrap(event["time_zone"]), "p_place": try XCTUnwrap(event["place"])], token: owner)
+        let updated = app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label == %@", "groups.event.title", "Updated chess evening")).firstMatch
+        XCTAssertTrue(updated.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["The event was updated. Please confirm your response to these details."].exists)
+        tap(app.buttons["groups.event.going"], in: app)
+        XCTAssertTrue(app.staticTexts["Your response: Going"].waitForExistence(timeout: 10))
+        _ = try await post("/rest/v1/rpc/cancel_group_event", body: ["p_id": eventID, "p_expected_version": 2], token: owner)
+        XCTAssertTrue(app.staticTexts["groups.event.cancelled"].waitForExistence(timeout: 15))
+        capture("Member event response and live cancellation", app: app)
+        app.navigationBars.buttons.firstMatch.tap(); app.navigationBars.buttons.firstMatch.tap()
+        tap(app.buttons["groups.leave"], in: app)
+        tap(app.alerts["Leave this group?"].buttons["Leave Group"], in: app)
+        XCTAssertTrue(app.buttons["groups.join"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["groups.chat"].exists)
+        let history = try await post("/rest/v1/rpc/group_message_history", body: ["p_group_id": groupID], token: owner)
+        let messages = try XCTUnwrap((JSONSerialization.jsonObject(with: history) as? [String: Any])?["messages"] as? [[String: Any]])
+        XCTAssertTrue(messages.contains { $0["body"] as? String == "Hello everyone" })
+        _ = try await post("/rest/v1/rpc/remove_user_group", body: ["p_id": groupID, "p_expected_version": 1], token: owner)
+        app.tabBars.buttons["Profile"].tap(); signOut(app)
+    }
+
     private func selectDistance(_ miles: Int, in app: XCUIApplication) {
         fill(app.textFields["discovery.radiusMiles"], with: String(miles), in: app)
         XCTAssertFalse(app.buttons["discovery.radiusDone"].exists)
