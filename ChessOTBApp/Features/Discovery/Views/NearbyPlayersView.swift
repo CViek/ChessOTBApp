@@ -13,6 +13,9 @@ struct NearbyPlayersView: View {
     }
     @Environment(SessionViewModel.self) private var session
     @State private var showFilters = false
+    @State private var showCreateGroup = false
+    @State private var createdGroupID: UUID?
+    @State private var showCreatedGroup = false
     @State private var pendingAction: PendingAction?
     private enum PendingAction: Equatable {
         case search(UUID, DiscoverySettings)
@@ -44,8 +47,13 @@ struct NearbyPlayersView: View {
                         .font(DesignTokens.Typography.caption)
                         .foregroundStyle(DesignTokens.Colors.muted)
                 }
-                if mode == .groups, model.settings != nil {
-                    NearbyGroupsView(model: groups, retry: { retryRequest += 1 })
+                if mode == .groups {
+                    NavigationLink {
+                        MyGroupsView(service: groups.service, workspace: workspace, initialArea: model.settings?.area)
+                    } label: {
+                        Label("My Groups", systemImage: "person.2").font(DesignTokens.Typography.control).frame(minHeight: 44)
+                    }.accessibilityIdentifier("groups.mine")
+                    if model.settings != nil { NearbyGroupsView(model: groups, retry: { retryRequest += 1 }) }
                 }
                 if let error = model.errorMessage {
                     AccountFeedback(message: error, isError: true)
@@ -53,6 +61,7 @@ struct NearbyPlayersView: View {
                 }
                 if mode == .groups, model.settings == nil, model.errorMessage == nil {
                     if model.isLoading { ProgressView("Loading search area…") }
+                    else { Text("Choose a search area to find nearby groups.").font(DesignTokens.Typography.notice) }
                 }
                 if mode == .players {
                     if model.isLoading { skeleton }
@@ -63,6 +72,26 @@ struct NearbyPlayersView: View {
         }
         .background(DesignTokens.Colors.paper)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if mode == .groups, workspace != nil {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { createdGroupID = nil; showCreateGroup = true } label: { Label("Create Group", systemImage: "plus") }
+                        .accessibilityIdentifier("groups.create")
+                }
+            }
+        }
+        .sheet(isPresented: $showCreateGroup, onDismiss: {
+            if createdGroupID != nil { showCreatedGroup = true }
+        }) {
+            NavigationStack {
+                GroupEditorView(service: groups.service, initialArea: model.settings?.area) { group in
+                    createdGroupID = group.id; showCreateGroup = false; retryRequest += 1
+                }
+            }
+        }
+        .navigationDestination(isPresented: $showCreatedGroup) {
+            if let id = createdGroupID { GroupDetailView(id: id, service: groups.service, workspace: workspace) }
+        }
         .navigationDestination(for: GroupRoute.self) { route in
             GroupDetailView(id: route.id, service: groups.service, workspace: workspace)
         }

@@ -17,6 +17,12 @@ nonisolated struct GroupListing: Codable, Identifiable, Hashable, Sendable {
     let contact: GroupPerson?
     let introduction: GroupIntroduction?
     var distanceMiles: Int? = nil
+    var canManage: Bool? = nil
+    var isMember: Bool? = nil
+    var isOrganizer: Bool? = nil
+    var memberCount: Int? = nil
+    var version: Int? = nil
+    var area: ApproximateArea? = nil
     var distanceDescription: String? {
         guard let distanceMiles else { return nil }
         if distanceMiles < 1 { return String(localized: "Less than 1 mile") }
